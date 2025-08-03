@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grading System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Student Grading System</h1>
+            <p>Manage student grades and calculate GPAs efficiently</p>
+        </div>
+
+        <div class="main-content">
+            <div class="stats-section">
+                <div class="stat-card">
+                    <h3 id="totalStudents">0</h3>
+                    <p>Total Students</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="averageGPA">0.00</h3>
+                    <p>Average GPA</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="topStudent">-</h3>
+                    <p>Top Student</p>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>➕ Add New Student</h2>
+                <form id="studentForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="studentId">Student ID:</label>
+                            <input type="text" id="studentId" required placeholder="Enter student ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="firstName">First Name:</label>
+                            <input type="text" id="firstName" required placeholder="Enter first name">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name:</label>
+                            <input type="text" id="lastName" required placeholder="Enter last name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" required placeholder="Enter email">
+                        </div>
+                    </div>
+
+                    <h3 style="margin: 20px 0 15px 0; color: #555;">Marks (Out of 100)</h3>
+                    <div class="grades-section">
+                        <div class="form-group">
+                            <label for="dbmsMarks">DBMS:</label>
+                            <input type="number" id="dbmsMarks" required min="0" max="100" placeholder="Enter marks (0-100)">
+                        </div>
+                        <div class="form-group">
+                            <label for="itMarks">IT:</label>
+                            <input type="number" id="itMarks" required min="0" max="100" placeholder="Enter marks (0-100)">
+                        </div>
+                        <div class="form-group">
+                            <label for="oopMarks">OOP:</label>
+                            <input type="number" id="oopMarks" required min="0" max="100" placeholder="Enter marks (0-100)">
+                        </div>
+                        <div class="form-group">
+                            <label for="pfMarks">PF:</label>
+                            <input type="number" id="pfMarks" required min="0" max="100" placeholder="Enter marks (0-100)">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">Add Student</button>
+                </form>
+            </div>
+
+            <div class="form-section">
+                <h2>🔍 Search & Filter Students</h2>
+                <div class="search-section">
+                    <div class="form-group">
+                        <label for="searchInput">Search by Name or ID:</label>
+                        <input type="text" id="searchInput" placeholder="Enter name or student ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="gpaFilter">Filter by GPA:</label>
+                        <select id="gpaFilter">
+                            <option value="">All Students</option>
+                            <option value="3.5">3.5+ (Excellent)</option>
+                            <option value="3.0">3.0+ (Good)</option>
+                            <option value="2.0">2.0+ (Average)</option>
+                            <option value="0">Below 2.0 (Poor)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button type="button" class="btn btn-secondary" onclick="clearFilters()">Clear Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>📋 Student Records</h2>
+                <div id="studentsTableContainer">
+                    <table class="students-table" id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>DBMS</th>
+                                <th>IT</th>
+                                <th>OOP</th>
+                                <th>PF</th>
+                                <th>GPA</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                        </tbody>
+                    </table>
+                    <div id="noStudents" class="no-students">
+                        <p>No students added yet. Add your first student above!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ Edit Student</h2>
+                <span class="close" onclick="closeEditModal()">&times;</span>
+            </div>
+            <form id="editForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editStudentId">Student ID:</label>
+                        <input type="text" id="editStudentId" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="editFirstName">First Name:</label>
+                        <input type="text" id="editFirstName" required placeholder="Enter first name">
+                    </div>
+                    <div class="form-group">
+                        <label for="editLastName">Last Name:</label>
+                        <input type="text" id="editLastName" required placeholder="Enter last name">
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email:</label>
+                        <input type="email" id="editEmail" required placeholder="Enter email">
+                    </div>
+                </div>
+
+                <h3 style="margin: 20px 0 15px 0; color: #555;">Marks (Out of 100)</h3>
+                <div class="grades-section">
+                    <div class="form-group">
+                        <label for="editDbmsMarks">DBMS:</label>
+                        <input type="number" id="editDbmsMarks" required min="0" max="100" placeholder="Enter marks (0-100)">
+                    </div>
+                    <div class="form-group">
+                        <label for="editItMarks">IT:</label>
+                        <input type="number" id="editItMarks" required min="0" max="100" placeholder="Enter marks (0-100)">
+                    </div>
+                    <div class="form-group">
+                        <label for="editOopMarks">OOP:</label>
+                        <input type="number" id="editOopMarks" required min="0" max="100" placeholder="Enter marks (0-100)">
+                    </div>
+                    <div class="form-group">
+                        <label for="editPfMarks">PF:</label>
+                        <input type="number" id="editPfMarks" required min="0" max="100" placeholder="Enter marks (0-100)">
+                    </div>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="btn">Update Student</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
